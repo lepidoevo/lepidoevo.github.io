@@ -20,7 +20,7 @@ description: >- # this means to ignore newlines until "baseurl:"
   Evolution, focusing on Lepidoptera phylogenomics and systematics.
 twitter_username: "korean_moth"
 github_username: "lepidoevo"
-minimal_mistakes_skin: mint
+minimal_mistakes_skin: default
 search: true
 locale: "en"
 url: "https://lepidoevo.github.io"
