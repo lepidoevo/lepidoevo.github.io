@@ -16,8 +16,8 @@
 title: "Hee Han"
 email: "hanhee0906@gmail.com"
 description: >- # this means to ignore newlines until "baseurl:"
-  Personal website of Hee Han, MSA student studying evolution of living things,
-  especially focusing on Lepidoptera (butterfly and moth) evolution.
+  Personal academic website of Hee Han, Researcher in Insect Systematics and
+  Evolution, focusing on Lepidoptera phylogenomics and systematics.
 twitter_username: "korean_moth"
 github_username: "lepidoevo"
 minimal_mistakes_skin: mint
@@ -66,13 +66,13 @@ plugins:
 author:
   name   : "Hee Han"
   avatar : "/assets/images/profile_hee_han.jpg"
-  bio    : "MSA student studying evolution of living things"
+  bio    : "Researcher in Insect Systematics & Evolution (Lepidoptera)"
   links:
     - label: "Email"
       icon: "fas fa-fw fa-envelope"
       url: "mailto:hanhee0906@gmail.com"
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
+    - label: "X (Twitter)"
+      icon: "fab fa-fw fa-x-twitter"
       url: "https://x.com/korean_moth"
     - label: "ResearchGate"
       icon: "fab fa-fw fa-researchgate"
@@ -98,8 +98,8 @@ author:
 
 footer:
   links:
-    - label: "Twitter"
-      icon: "fab fa-fw fa-twitter-square"
+    - label: "X (Twitter)"
+      icon: "fab fa-fw fa-x-twitter"
       url: "https://x.com/korean_moth"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
@@ -117,7 +117,7 @@ defaults:
       layout: single
       author_profile: true
       read_time: true
-      comments: true
+      comments: false
       share: true
       related: true
   # _pages

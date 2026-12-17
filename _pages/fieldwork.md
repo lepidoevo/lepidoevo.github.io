@@ -69,11 +69,11 @@ gallery_heuksando:
   - url: /assets/images/Heuksando/9042547.jpg
     image_path: /assets/images/Heuksando/9042547.jpg
 gallery_gwangreung:
-  - image: /assets/images/Gwangreung/8312079.jpg
+  - url: /assets/images/Gwangreung/8312079.jpg
     image_path: /assets/images/Gwangreung/8312079.jpg
-  - image: /assets/images/Gwangreung/8122046.jpg
+  - url: /assets/images/Gwangreung/8122046.jpg
     image_path: /assets/images/Gwangreung/8122046.jpg
-  - image: /assets/images/Gwangreung/8122037.jpg
+  - url: /assets/images/Gwangreung/8122037.jpg
     image_path: /assets/images/Gwangreung/8122037.jpg
   - url: /assets/images/Gwangreung/8032870.jpg
     image_path: /assets/images/Gwangreung/8032870.jpg
@@ -209,32 +209,32 @@ gallery_yongchodo:
 
 ### Field Experiences
 
-<div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
-  <div style="text-align: center;">
-    <img src="/assets/images/field/light.jpg" alt="Moths attracted by the light trap" width="300" height="200">
-    <p style="margin-top: 5px; font-size: 14px;">Some critters attracted to the light trap (Korea)</p>
+<div class="field-grid">
+  <div class="field-card">
+    <a href="/assets/images/field/light.jpg"><img src="/assets/images/field/light.jpg" alt="Moths attracted by the light trap" loading="lazy"></a>
+    <p>Some critters attracted to the light trap (Korea)</p>
   </div>
-  
-  <div style="text-align: center;">
-    <img src="/assets/images/field/wando.jpg" alt="Is.Wando's climate" width="300" height="200">
-    <p style="margin-top: 5px; font-size: 14px;">Temperate-subtropical climate of an Korean island</p>
+
+  <div class="field-card">
+    <a href="/assets/images/field/wando.jpg"><img src="/assets/images/field/wando.jpg" alt="Is. Wando's climate" loading="lazy"></a>
+    <p>Temperate-subtropical climate of a Korean island</p>
   </div>
-  
-  <div style="text-align: center;">
-    <img src="/assets/images/field/madagascar_2.jpg" alt="With a Madagascar ground boa" width="300" height="200">
-    <p style="margin-top: 5px; font-size: 14px;">Me handling a Madagascar ground boa</p>
+
+  <div class="field-card">
+    <a href="/assets/images/field/madagascar_2.jpg"><img src="/assets/images/field/madagascar_2.jpg" alt="With a Madagascar ground boa" loading="lazy"></a>
+    <p>Me handling a Madagascar ground boa</p>
   </div>
 </div>
 
-<div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
-  <div style="text-align: center; flex: 1;">
-    <img src="/assets/images/field/madagascar_1.jpg" alt="The landscape of Madagascar" width="100%" height="auto">
-    <p style="margin-top: 5px; font-size: 14px;">The majestic landscape of Madagascar</p>
+<div class="field-grid field-grid--wide">
+  <div class="field-card">
+    <a href="/assets/images/field/madagascar_1.jpg"><img src="/assets/images/field/madagascar_1.jpg" alt="The landscape of Madagascar" loading="lazy"></a>
+    <p>The majestic landscape of Madagascar</p>
   </div>
-  
-  <div style="text-align: center; flex: 1;">
-    <img src="/assets/images/field/madagascar_3.jpg" alt="At the Entomology lab of Antananarivo University" width="100%" height="auto">
-    <p style="margin-top: 5px; font-size: 14px;">At the Entomology lab of Antananarivo University (Madagascar)</p>
+
+  <div class="field-card">
+    <a href="/assets/images/field/madagascar_3.jpg"><img src="/assets/images/field/madagascar_3.jpg" alt="At the Entomology lab of Antananarivo University" loading="lazy"></a>
+    <p>At the Entomology lab of Antananarivo University (Madagascar)</p>
   </div>
 </div>
 
@@ -242,12 +242,12 @@ gallery_yongchodo:
 
 ##### Macrophotographs with Olympus micro four thirds gears and a cygnustech diffuser
 
-{% include gallery id="gallery_madagascar" caption="Madagascar (Africa) - IV 2026" %}
-{% include gallery id="gallery_gainesville" caption="Gainesville (USA, FL) - IX 2025" %}
-{% include gallery id="gallery_shinjido" caption="Is.Shinjido (Korea) - VII 2025" %}
-{% include gallery id="gallery_heuksando" caption="Is.Heuksando (Korea) - IX 2024" %}
-{% include gallery id="gallery_gwangreung" caption="Gwangneung Forest, Korea National Arboretum (Korea) - VIII 2024" %}
-{% include gallery id="gallery_ulleungdo" caption="Is.Ulleungdo (Korea) - VII 2024" %}
-{% include gallery id="gallery_uljin" caption="Uljin (Korea) - VII 2024" %}
-{% include gallery id="gallery_yongchodo" caption="Is.Yongchodo (Korea) - V 2024" %}
+{% include carousel.html id="gallery_madagascar" caption="Madagascar (Africa) - IV 2026" %}
+{% include carousel.html id="gallery_gainesville" caption="Gainesville (USA, FL) - IX 2025" %}
+{% include carousel.html id="gallery_shinjido" caption="Is.Shinjido (Korea) - VII 2025" %}
+{% include carousel.html id="gallery_heuksando" caption="Is.Heuksando (Korea) - IX 2024" %}
+{% include carousel.html id="gallery_gwangreung" caption="Gwangneung Forest, Korea National Arboretum (Korea) - VIII 2024" %}
+{% include carousel.html id="gallery_ulleungdo" caption="Is.Ulleungdo (Korea) - VII 2024" %}
+{% include carousel.html id="gallery_uljin" caption="Uljin (Korea) - VII 2024" %}
+{% include carousel.html id="gallery_yongchodo" caption="Is.Yongchodo (Korea) - V 2024" %}
 

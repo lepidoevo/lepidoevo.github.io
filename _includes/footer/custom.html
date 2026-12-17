@@ -1,0 +1,71 @@
+<!-- start custom footer snippets -->
+<script>
+(function() {
+  function initCarousels() {
+    var carousels = document.querySelectorAll('[data-carousel]');
+    if (!carousels.length) return;
+
+    carousels.forEach(function(carousel) {
+      if (carousel.dataset.initialized === 'true') return;
+      carousel.dataset.initialized = 'true';
+
+      var track = carousel.querySelector('.photo-carousel__track');
+      var slides = carousel.querySelectorAll('.photo-carousel__slide');
+      var dots = carousel.querySelectorAll('.photo-carousel__dot');
+      var counter = carousel.querySelector('.photo-carousel__counter');
+      var prevBtn = carousel.querySelector('.photo-carousel__btn--prev');
+      var nextBtn = carousel.querySelector('.photo-carousel__btn--next');
+      var viewport = carousel.querySelector('.photo-carousel__viewport');
+      var total = slides.length;
+      var index = 0;
+
+      function goTo(newIndex) {
+        if (total <= 0) return;
+        index = (newIndex + total) % total;
+        track.style.transform = 'translateX(-' + (index * 100) + '%)';
+        if (counter) counter.textContent = (index + 1) + ' / ' + total;
+        dots.forEach(function(dot, i) {
+          dot.classList.toggle('is-active', i === index);
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function() { goTo(index - 1); });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function() { goTo(index + 1); });
+      }
+      dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          goTo(parseInt(dot.getAttribute('data-slide-index'), 10) || 0);
+        });
+      });
+
+      if (viewport && total > 1) {
+        var startX = 0;
+        var deltaX = 0;
+        viewport.addEventListener('touchstart', function(e) {
+          startX = e.touches[0].clientX;
+          deltaX = 0;
+        }, { passive: true });
+        viewport.addEventListener('touchmove', function(e) {
+          deltaX = e.touches[0].clientX - startX;
+        }, { passive: true });
+        viewport.addEventListener('touchend', function() {
+          if (Math.abs(deltaX) > 40) {
+            goTo(deltaX < 0 ? index + 1 : index - 1);
+          }
+          deltaX = 0;
+        });
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCarousels);
+  } else {
+    initCarousels();
+  }
+})();
+</script>
+<!-- end custom footer snippets -->

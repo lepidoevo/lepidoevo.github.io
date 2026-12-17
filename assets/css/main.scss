@@ -6,36 +6,202 @@
 
 $serif: "Times New Roman", Times, serif;
 $sans-serif: "Times New Roman", Times, serif;
-$monospace: "Times New Roman", Times, serif;
+$monospace: Monaco, Consolas, "Lucida Console", monospace;
 $global-font-family: $serif;
 $header-font-family: $serif;
 $caption-font-family: $serif;
 
-// In assets/css/main.scss - add these after your existing imports
-html {
-    font-size: 14px; // Base font size reduction (default is usually 16px)
-  }
-  
-  body {
-    font-size: 0.9em; // Another approach to reduce font size
-  }
-  
-  h1 {
-    font-size: 1.8em; // Reduce heading sizes
-  }
-  
-  h2 {
-    font-size: 1.5em;
-  }
-  
-  h3 {
-    font-size: 1.2em;
-  }
-  
-  .page__content p, 
-  .page__content li {
-    font-size: 0.95em; // Reduce paragraph and list text
-  }
-
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-size: 0.95em;
+}
+
+h1 {
+  font-size: 1.8em;
+}
+
+h2 {
+  font-size: 1.5em;
+}
+
+h3 {
+  font-size: 1.2em;
+}
+
+.page__content p,
+.page__content li {
+  font-size: 0.95em;
+}
+
+/* Responsive Field Experiences grid */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.field-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.field-card {
+  text-align: center;
+}
+
+.field-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.field-card p {
+  margin-top: 8px;
+  font-size: 0.9em;
+}
+
+/* Horizontal Photo Gallery Carousel */
+.photo-carousel {
+  margin: 1.5rem 0 2.25rem;
+}
+
+.photo-carousel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+  gap: 0.75rem;
+}
+
+.photo-carousel__title {
+  margin: 0;
+  font-size: 1.05em;
+  font-weight: 700;
+}
+
+.photo-carousel__counter {
+  font-size: 0.85em;
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+.photo-carousel__viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #16191d;
+  aspect-ratio: 16 / 10;
+  touch-action: pan-y;
+}
+
+.photo-carousel__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.photo-carousel__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+
+.photo-carousel__slide a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.photo-carousel__slide img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.photo-carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.photo-carousel__btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.photo-carousel__btn--prev {
+  left: 12px;
+}
+
+.photo-carousel__btn--next {
+  right: 12px;
+}
+
+.photo-carousel__dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.photo-carousel__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #ced4da;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.photo-carousel__dot.is-active {
+  background-color: #495057;
+  transform: scale(1.2);
+}
+
+@media (max-width: 600px) {
+  .photo-carousel__viewport {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-carousel__btn {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+}
