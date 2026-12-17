@@ -209,7 +209,7 @@ gallery_yongchodo:
 
 ### Field Experiences
 
-<div class="field-grid">
+<div class="field-grid field-grid--portrait">
   <div class="field-card">
     <a href="/assets/images/field/light.jpg"><img src="/assets/images/field/light.jpg" alt="Moths attracted by the light trap" loading="lazy"></a>
     <p>Some critters attracted to the light trap (Korea)</p>

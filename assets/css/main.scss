@@ -14,31 +14,6 @@ $caption-font-family: $serif;
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
-html {
-  font-size: 14px;
-}
-
-body {
-  font-size: 0.95em;
-}
-
-h1 {
-  font-size: 1.8em;
-}
-
-h2 {
-  font-size: 1.5em;
-}
-
-h3 {
-  font-size: 1.2em;
-}
-
-.page__content p,
-.page__content li {
-  font-size: 0.95em;
-}
-
 /* Responsive Field Experiences grid */
 .field-grid {
   display: grid;
@@ -49,6 +24,7 @@ h3 {
 
 .field-grid--wide {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 28px;
 }
 
 .field-card {
@@ -57,10 +33,19 @@ h3 {
 
 .field-card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
   border-radius: 6px;
   display: block;
+}
+
+.field-grid--portrait .field-card img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.field-grid--wide .field-card img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 .field-card p {

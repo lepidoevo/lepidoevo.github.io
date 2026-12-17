@@ -7,7 +7,9 @@ author_profile: true
 ---
 # Manuscripts in Review
 
-- **Han, H.**, Martinez, J.I., Plotkin, D., Masonick, P.K., Bethin, J., Ravelomanana, A., Kawahara, A.Y., Kim, S. A comprehensive dated phylogeny of Erebidae (Lepidoptera, Noctuoidea) clarifies evolutionary relationships, divergence times, and taxonomy. <i>Systematic Entomology</i> (in review).
+**Han, H.**, Martinez, J.I., Plotkin, D., Masonick, P.K., Bethin, J., Ravelomanana, A., Kawahara, A.Y., Kim, S. A comprehensive dated phylogeny of Erebidae (Lepidoptera, Noctuoidea) clarifies evolutionary relationships, divergence times, and taxonomy. <i>Systematic Entomology</i> (in review).
+
+---
 
 # Peer-reviewed Articles
 
@@ -28,7 +30,7 @@ author_profile: true
 
 # Master's Thesis
 
-- **Han, H.** (2026). <i>Systematic Study of the Subfamily Erebinae (Lepidoptera: Erebidae) from the Korean Peninsula with Phylogenomics</i>. M.S.A. Thesis, Jeonbuk National University, South Korea. (Advisor: Dr. Sora Kim)
+**Han, H.** (2026). <i>Systematic Study of the Subfamily Erebinae (Lepidoptera: Erebidae) from the Korean Peninsula with Phylogenomics</i>. M.S.A. Thesis, Jeonbuk National University, South Korea. (Advisor: Dr. Sora Kim)
 
 ---
 
@@ -58,10 +60,16 @@ author_profile: true
 
 # Honors, Awards & Academic Service
 
-* **Graduate Research Assistant Fellowship**, Jeonbuk National University (2025)
-* **Excellence Award for Oral Presentation**, 2025 Fall International Conference of Korean Society of Applied Entomology, Jeju, South Korea (2025)
-* **Brain Korea 21 (BK21) Graduate Research Fellowship**, funded by the National Research Foundation of Korea (2024–2025)
-* **Excellence Poster Presentation Prize**, 2024 Fall Conference of Korean Society of Applied Entomology, Hwaseong, South Korea (2024)
-* **Excellence Insect Photography Prize**, 2024 Fall Conference of Korean Society of Applied Entomology, Hwaseong, South Korea (2024)
-* **University President's Honors for Academic Excellence**, Jeonbuk National University (2022)
-* **Peer Review**: <i>Zootaxa</i>
+**Graduate Research Assistant Fellowship**, Jeonbuk National University (2025)
+
+**Excellence Award for Oral Presentation**, 2025 Fall International Conference of Korean Society of Applied Entomology, Jeju, South Korea (2025)
+
+**Brain Korea 21 (BK21) Graduate Research Fellowship**, funded by the National Research Foundation of Korea (2024–2025)
+
+**Excellence Poster Presentation Prize**, 2024 Fall Conference of Korean Society of Applied Entomology, Hwaseong, South Korea (2024)
+
+**Excellence Insect Photography Prize**, 2024 Fall Conference of Korean Society of Applied Entomology, Hwaseong, South Korea (2024)
+
+**University President's Honors for Academic Excellence**, Jeonbuk National University (2022)
+
+**Peer Review**: <i>Zootaxa</i>
