@@ -246,15 +246,71 @@ gallery_yongchodo:
   }
   .inat-popup-card {
     text-align: left;
-    min-width: 140px;
+    min-width: 210px;
+    max-width: 260px;
   }
-  .inat-popup-card img {
-    width: 140px;
-    height: 100px;
+  .inat-popup-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 11px;
+    color: #555555;
+  }
+  .inat-popup-head a {
+    color: #222222;
+    font-weight: 600;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+  .inat-popup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .inat-popup-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none !important;
+    color: #222222 !important;
+  }
+  .inat-popup-row:hover .inat-popup-name {
+    text-decoration: underline;
+  }
+  .inat-popup-row img {
+    width: 42px;
+    height: 42px;
     object-fit: cover;
     border-radius: 0;
-    margin-bottom: 6px;
+    flex-shrink: 0;
     display: block;
+    border: 1px solid #e5e5e5;
+  }
+  .inat-popup-text {
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .inat-popup-name {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .inat-popup-date {
+    font-size: 11px;
+    color: #666666;
+  }
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    border-radius: 0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
   }
   @media (max-width: 600px) {
     #inat-map {
@@ -380,6 +436,61 @@ gallery_yongchodo:
         if (statsEl) statsEl.textContent = 'iNaturalist profile: hanhee';
       });
 
+    // Universal click handler: makes EVERY pin across all 2,208+ observations clickable
+    var activePopupReq = 0;
+    map.on('click', function(e) {
+      var reqId = ++activePopupReq;
+      var clickPt = map.latLngToContainerPoint(e.latlng);
+      var edgeLatLng = map.containerPointToLatLng([clickPt.x + 18, clickPt.y]);
+      var radiusKm = Math.max(0.15, Math.min(800, map.distance(e.latlng, edgeLatLng) / 1000));
+      var lat = e.latlng.lat.toFixed(5);
+      var lng = e.latlng.lng.toFixed(5);
+      var rad = radiusKm.toFixed(2);
+
+      var apiUrl = 'https://api.inaturalist.org/v1/observations?user_id=' + USER_ID +
+        '&lat=' + lat + '&lng=' + lng + '&radius=' + rad +
+        '&per_page=6&order=desc&order_by=observed_on';
+
+      fetch(apiUrl)
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (reqId !== activePopupReq) return;
+          var hits = (data && data.results) ? data.results : [];
+          if (!hits.length) return;
+
+          var total = data.total_results || hits.length;
+          var viewAllUrl = 'https://www.inaturalist.org/observations?user_id=' + USER_ID +
+            '&lat=' + lat + '&lng=' + lng + '&radius=' + rad + '&verifiable=any';
+
+          var rowsHtml = hits.map(function(obs) {
+            var taxonName = (obs.taxon && obs.taxon.name) ? obs.taxon.name : (obs.species_guess || 'Observation');
+            var photoUrl = (obs.photos && obs.photos.length > 0) ? obs.photos[0].url.replace('square', 'small') : '';
+            var obsUrl = obs.uri || ('https://www.inaturalist.org/observations/' + obs.id);
+            return '<a class="inat-popup-row" href="' + escapeHtml(obsUrl) + '" target="_blank" rel="noopener">' +
+              (photoUrl ? '<img src="' + escapeHtml(photoUrl) + '" alt="' + escapeHtml(taxonName) + '">' : '') +
+              '<div class="inat-popup-text">' +
+                '<div class="inat-popup-name"><em>' + escapeHtml(taxonName) + '</em></div>' +
+                '<div class="inat-popup-date">' + escapeHtml(obs.observed_on || '') + '</div>' +
+              '</div>' +
+            '</a>';
+          }).join('');
+
+          var popupHtml = '<div class="inat-popup-card">' +
+            '<div class="inat-popup-head">' +
+              '<span>' + total.toLocaleString() + (total === 1 ? ' observation' : ' observations') + '</span>' +
+              '<a href="' + escapeHtml(viewAllUrl) + '" target="_blank" rel="noopener">View all</a>' +
+            '</div>' +
+            '<div class="inat-popup-list">' + rowsHtml + '</div>' +
+          '</div>';
+
+          var anchor = (hits[0].geojson && hits[0].geojson.coordinates)
+            ? [hits[0].geojson.coordinates[1], hits[0].geojson.coordinates[0]]
+            : e.latlng;
+          L.popup({ maxWidth: 280 }).setLatLng(anchor).setContent(popupHtml).openOn(map);
+        })
+        .catch(function() {});
+    });
+
     fetch('https://api.inaturalist.org/v1/observations?user_id=' + USER_ID + '&per_page=100&order=desc&order_by=observed_on&return_bounds=true')
       .then(function(res) { return res.json(); })
       .then(function(data) {
@@ -430,31 +541,6 @@ gallery_yongchodo:
               .catch(function() {});
           }
         }
-
-        results.forEach(function(obs) {
-          if (!obs.geojson || !obs.geojson.coordinates) return;
-          var lng = obs.geojson.coordinates[0];
-          var lat = obs.geojson.coordinates[1];
-          var taxonName = (obs.taxon && obs.taxon.name) ? obs.taxon.name : (obs.species_guess || 'Observation');
-          var photoUrl = (obs.photos && obs.photos.length > 0) ? obs.photos[0].url.replace('square', 'small') : '';
-          var obsUrl = obs.uri || ('https://www.inaturalist.org/observations/' + obs.id);
-
-          var marker = L.circleMarker([lat, lng], {
-            radius: 4.5,
-            color: '#111111',
-            weight: 1,
-            fillColor: '#333333',
-            fillOpacity: 0.8
-          }).addTo(map);
-
-          var popupHtml = '<div class="inat-popup-card">' +
-            (photoUrl ? '<img src="' + escapeHtml(photoUrl) + '" alt="' + escapeHtml(taxonName) + '">' : '') +
-            '<strong><em>' + escapeHtml(taxonName) + '</em></strong><br>' +
-            '<span style="font-size:11px;color:#555;">' + escapeHtml(obs.observed_on || '') + '</span><br>' +
-            '<a href="' + escapeHtml(obsUrl) + '" target="_blank" rel="noopener" style="font-size:11px;color:#222;">View on iNaturalist</a>' +
-            '</div>';
-          marker.bindPopup(popupHtml);
-        });
 
         var grid = document.getElementById('inat-recent-grid');
         if (!grid) return;
