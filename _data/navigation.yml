@@ -1,4 +1,6 @@
 main:
+  - title: "Research"
+    url: /research/
   - title: "Works"
     url: /works/
   - title: "Fieldwork"
